@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Ganti dengan judul Web App Anda -->
+  <title>GtechLearn</title>
+
+  <!-- Meta SEO Dasar -->
+  <meta name="description" content="Media Pembelajaran Interaktif" />
+
+  <!-- Tailwind CSS untuk styling Loading State -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Memastikan tidak ada margin/scroll berlebih di luar iframe */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #0b0f19;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Responsive Fullscreen iFrame Styling */
+    #app-frame {
+      width: 100%;
+      min-width: 100%;
+      max-width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: none;
+      outline: none;
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+    }
+
+    /* Custom Spinner Animation */
+    @keyframes spin-custom {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .animate-spin-custom {
+      animation: spin-custom 1s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 antialiased overflow-hidden select-none">
+
+  <!-- Screen Loading Indicator (Tailwind CSS + Glassmorphism) -->
+  <div id="loader-screen" class="fixed inset-0 w-full h-full h-[100dvh] bg-[#0b0f19]/95 backdrop-blur-md flex flex-col justify-center items-center z-[9999] transition-opacity duration-500 ease-in-out">
+    <div class="relative w-20 h-20 flex justify-center items-center">
+      <!-- Glow effect -->
+      <div class="absolute w-16 h-16 bg-[#00ffaa] blur-2xl opacity-25 rounded-full"></div>
+      <!-- Outer Neon Spinner -->
+      <div class="w-full h-full border-4 border-[#00ffaa]/10 border-t-[#00ffaa] rounded-full animate-spin-custom"></div>
+    </div>
+    </div>
+
+  <!-- Apps Script Target iFrame -->
+  <iframe 
+    id="app-frame" 
+    src="https://script.google.com/macros/s/AKfycbxSUyc9DnJ_jDJLcpf2StSJ50-8xy59NH6qJz1vVR-l41dFb3jRR7aEkqvXLjTBCjfeSg/exec"
+    allow="geolocation; microphone; camera; midi; encrypted-media; autoplay; clipboard-write"
+    onload="hideLoader()">
+  </iframe>
+
+  <script>
+    // Fungsi menyembunyikan loader saat iframe selesai dimuat
+    function hideLoader() {
+      const loader = document.getElementById('loader-screen');
+      if (loader) {
+        loader.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          loader.style.display = 'none';
+        }, 500);
+      }
+    }
+
+    // Canvas Safe Preview Mode Check (Gemini Canvas Friendly)
+    if (typeof google !== 'undefined') {
+      console.log('ZettBOT Preview Mode Active');
+    }
+
+    // Safety Timeout: Tutup loader otomatis jika waktu muat lebih dari 8 detik
+    setTimeout(() => {
+      hideLoader();
+    }, 8000);
+  </script>
+</body>
+</html>
